@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joao Felix — Piano & Bass | Toronto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --white: #f7f2ea;
+    --gold: #b8963e;
+    --gold-light: #d4af6a;
+    --grey: #2a2a2a;
+    --grey-mid: #5a5a5a;
+    --grey-light: #e8e2d8;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h1, h2, h3, h4 { font-family: 'Cormorant Garant', serif; font-weight: 300; letter-spacing: -0.01em; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    mix-blend-mode: normal;
+    transition: background 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,150,62,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    color: rgba(247,242,234,0.7);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* Language toggle */
+  .lang-toggle {
+    display: flex;
+    gap: 0;
+    border: 1px solid rgba(184,150,62,0.4);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .lang-btn {
+    background: none;
+    border: none;
+    color: rgba(247,242,234,0.5);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding: 0.35rem 0.65rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .lang-btn.active {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 500;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 4rem 6rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--gold);
+    display: block;
+  }
+
+  .hero-title {
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    line-height: 1.0;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    color: var(--white);
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(247,242,234,0.6);
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: rgba(247,242,234,0.7);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(247,242,234,0.3);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--white); border-color: var(--white); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-image-wrap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1a1510 0%, #0d0b08 100%);
+  }
+  .hero-image-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--black) 0%, transparent 30%);
+  }
+
+  /* Piano keys decoration */
+  .piano-keys {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 4rem;
+    gap: 3px;
+    z-index: 3;
+    opacity: 0.15;
+  }
+  .key-white {
+    flex: 1;
+    height: 80px;
+    background: var(--white);
+    border-radius: 0 0 3px 3px;
+    max-width: 28px;
+  }
+  .key-black {
+    flex: 0 0 18px;
+    height: 50px;
+    background: var(--black);
+    border: 1px solid #333;
+    border-radius: 0 0 2px 2px;
+    margin: 0 -9px;
+    z-index: 1;
+  }
+
+  /* Stats bar */
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    padding: 1.5rem 4rem;
+    border-top: 1px solid rgba(184,150,62,0.2);
+    background: rgba(8,8,8,0.6);
+  }
+  .stat { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stat-num {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(247,242,234,0.45);
+  }
+
+  /* ── SECTIONS ── */
+  section { position: relative; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(184,150,62,0.25);
+    max-width: 60px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 8rem 0;
+    background: var(--black);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .about-image-wrap {
+    position: relative;
+  }
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, #1e1810 0%, #0f0d09 60%, #1a1208 100%);
+    border: 1px solid rgba(184,150,62,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Placeholder silhouette */
+  .about-photo svg { opacity: 0.12; }
+
+  .about-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    width: 120px;
+    height: 120px;
+    background: var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .about-badge-num {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 2.2rem;
+    color: var(--black);
+    line-height: 1;
+    font-weight: 600;
+  }
+  .about-badge-text {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--black);
+    opacity: 0.7;
+  }
+
+  .about-content h2 {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .about-content h2 em { font-style: italic; color: var(--gold-light); }
+
+  .about-text {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: rgba(247,242,234,0.65);
+    margin-bottom: 2rem;
+  }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+  .tag {
+    border: 1px solid rgba(184,150,62,0.35);
+    color: rgba(247,242,234,0.6);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border-radius: 1px;
+  }
+
+  /* ── LESSONS ── */
+  #lessons {
+    padding: 8rem 0;
+    background: #060606;
+    border-top: 1px solid rgba(184,150,62,0.1);
+  }
+
+  .lessons-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 5rem;
+  }
+  .lessons-header h2 {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    line-height: 1.1;
+  }
+  .lessons-header h2 em { font-style: italic; color: var(--gold-light); }
+  .lessons-header p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(247,242,234,0.55);
+  }
+
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(184,150,62,0.1);
+    border: 1px solid rgba(184,150,62,0.1);
+  }
+
+  .lesson-card {
+    background: #060606;
+    padding: 3rem;
+    transition: background 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .lesson-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .lesson-card:hover { background: #0e0c09; }
+  .lesson-card:hover::before { transform: scaleX(1); }
+
+  .lesson-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .lesson-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+  }
+  .lesson-card p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(247,242,234,0.5);
+    margin-bottom: 1.5rem;
+  }
+  .lesson-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .lesson-features li {
+    font-size: 0.8rem;
+    color: rgba(247,242,234,0.45);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .lesson-features li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {
+    padding: 8rem 0;
+    background: var(--black);
+    border-top: 1px solid rgba(184,150,62,0.1);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .testimonial-card {
+    border: 1px solid rgba(184,150,62,0.12);
+    padding: 2.5rem;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .testimonial-card:hover { border-color: rgba(184,150,62,0.35); }
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Cormorant Garant', serif;
+    font-size: 6rem;
+    color: var(--gold);
+    opacity: 0.15;
+    position: absolute;
+    top: 0.5rem;
+    left: 1.5rem;
+    line-height: 1;
+  }
+  .testimonial-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(247,242,234,0.65);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .author-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2a2010, #1a1508);
+    border: 1px solid rgba(184,150,62,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+  }
+  .author-info { display: flex; flex-direction: column; gap: 0.1rem; }
+  .author-name { font-size: 0.85rem; color: var(--white); }
+  .author-detail { font-size: 0.72rem; color: rgba(247,242,234,0.4); letter-spacing: 0.05em; }
+  .stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.1em; }
+
+  /* ── BLOG ── */
+  #blog {
+    padding: 8rem 0;
+    background: #060606;
+    border-top: 1px solid rgba(184,150,62,0.1);
+  }
+
+  .blog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .blog-header h2 { font-size: clamp(2rem, 3vw, 3rem); }
+  .blog-header a {
+    color: var(--gold);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(184,150,62,0.4);
+    padding-bottom: 2px;
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1px;
+    background: rgba(184,150,62,0.1);
+  }
+  .blog-card {
+    background: #060606;
+    padding: 2.5rem;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .blog-card:hover { background: #0e0c09; }
+  .blog-card.featured { padding: 3rem; }
+  .blog-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .blog-card h3 {
+    font-size: 1.3rem;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+  }
+  .blog-card.featured h3 { font-size: 1.8rem; }
+  .blog-card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(247,242,234,0.5);
+    margin-bottom: 1.5rem;
+  }
+  .blog-date {
+    font-size: 0.72rem;
+    color: rgba(247,242,234,0.3);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 8rem 0;
+    background: var(--black);
+    border-top: 1px solid rgba(184,150,62,0.1);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .contact-left h2 {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .contact-left h2 em { font-style: italic; color: var(--gold-light); }
+  .contact-left p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(247,242,234,0.55);
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: rgba(247,242,234,0.55);
+  }
+  .contact-item span:first-child {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    min-width: 80px;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(247,242,234,0.4);
+  }
+  .form-input, .form-select, .form-textarea {
+    background: rgba(247,242,234,0.04);
+    border: 1px solid rgba(247,242,234,0.1);
+    color: var(--white);
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    border-radius: 0;
+    width: 100%;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: rgba(184,150,62,0.5);
+    background: rgba(247,242,234,0.06);
+  }
+  .form-select option { background: #1a1510; color: var(--white); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 4rem;
+    border-top: 1px solid rgba(184,150,62,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(247,242,234,0.4);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { font-size: 0.75rem; color: rgba(247,242,234,0.25); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.75rem;
+    color: rgba(247,242,234,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── DIVIDER ── */
+  .gold-line {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 2rem 0;
+  }
+
+  /* ── SCROLL FADE-IN ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── HIDDEN TRANSLATIONS ── */
+  [data-lang="pt"] { display: none; }
+  body.pt [data-lang="pt"] { display: block; }
+  body.pt [data-lang="en"] { display: none; }
+
+  /* inline translations */
+  span[data-lang="pt"] { display: none; }
+  span[data-lang="en"] { display: inline; }
+  body.pt span[data-lang="pt"] { display: inline; }
+  body.pt span[data-lang="en"] { display: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 7rem 1.5rem 4rem; }
+    .hero-stats { padding: 1.2rem 1.5rem; gap: 1.5rem; flex-wrap: wrap; }
+    .section-inner { padding: 0 1.5rem; }
+    .about-grid, .lessons-header, .lessons-grid,
+    .testimonials-grid, .blog-grid, .contact-grid { grid-template-columns: 1fr; }
+    .about-badge { right: 0; }
+    section { padding: 5rem 0 !important; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Joao <span>Felix</span></a>
+  <ul class="nav-links">
+    <li><a href="#about"><span data-lang="en">About</span><span data-lang="pt">Sobre</span></a></li>
+    <li><a href="#lessons"><span data-lang="en">Lessons</span><span data-lang="pt">Aulas</span></a></li>
+    <li><a href="#testimonials"><span data-lang="en">Reviews</span><span data-lang="pt">Testemunhos</span></a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact"><span data-lang="en">Contact</span><span data-lang="pt">Contacto</span></a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('pt')">PT</button>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span data-lang="en">Toronto · Piano & Bass · Online & In-person</span>
+      <span data-lang="pt">Toronto · Piano & Baixo · Online e Presencial</span>
+    </div>
+    <h1 class="hero-title" data-lang="en">Shape<br><em>silence</em><br>into music.</h1>
+    <h1 class="hero-title" data-lang="pt">Transforma<br><em>o silêncio</em><br>em música.</h1>
+    <p class="hero-desc" data-lang="en">Discover your creative voice at the keys of the piano or the strings of the bass. Over a decade of experience. Toronto-based. Lessons in English & Portuguese.</p>
+    <p class="hero-desc" data-lang="pt">Descobre a tua voz criativa no piano ou no baixo. Mais de uma década de experiência. Baseado em Toronto. Aulas em português e inglês.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">
+        <span data-lang="en">Book a Free Trial</span>
+        <span data-lang="pt">Aula Experimental Grátis</span>
+      </a>
+      <a href="#lessons" class="btn-ghost">
+        <span data-lang="en">Explore Lessons</span>
+        <span data-lang="pt">Ver Aulas</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-wrap">
+      <svg width="100%" height="100%" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" style="opacity:0.06; position:absolute; inset:0;">
+        <circle cx="200" cy="180" r="100" fill="none" stroke="#b8963e" stroke-width="1"/>
+        <circle cx="200" cy="180" r="60" fill="none" stroke="#b8963e" stroke-width="0.5"/>
+        <line x1="100" y1="300" x2="300" y2="300" stroke="#b8963e" stroke-width="0.5"/>
+        <rect x="150" y="310" width="100" height="200" fill="none" stroke="#b8963e" stroke-width="0.5"/>
+      </svg>
+    </div>
+    <div class="piano-keys">
+      <div class="key-white"></div><div class="key-black"></div>
+      <div class="key-white"></div><div class="key-black"></div>
+      <div class="key-white"></div>
+      <div class="key-white"></div><div class="key-black"></div>
+      <div class="key-white"></div><div class="key-black"></div>
+      <div class="key-white"></div><div class="key-black"></div>
+      <div class="key-white"></div>
+      <div class="key-white"></div><div class="key-black"></div>
+      <div class="key-white"></div><div class="key-black"></div>
+      <div class="key-white"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="hero-stats">
+  <div class="stat">
+    <span class="stat-num">10+</span>
+    <span class="stat-label"><span data-lang="en">Years teaching</span><span data-lang="pt">Anos a ensinar</span></span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">4.5★</span>
+    <span class="stat-label"><span data-lang="en">Student rating</span><span data-lang="pt">Avaliação</span></span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">84</span>
+    <span class="stat-label"><span data-lang="en">Reviews</span><span data-lang="pt">Avaliações</span></span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">EN/PT</span>
+    <span class="stat-label"><span data-lang="en">Bilingual lessons</span><span data-lang="pt">Aulas bilingues</span></span>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-image-wrap fade-in">
+        <div class="about-photo">
+          <svg width="160" height="280" viewBox="0 0 160 280" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="80" cy="55" r="38" fill="none" stroke="#b8963e" stroke-width="1.5"/>
+            <path d="M30 160 Q30 120 80 115 Q130 120 130 160 L130 280 L30 280 Z" fill="none" stroke="#b8963e" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="about-badge">
+          <span class="about-badge-num">10+</span>
+          <span class="about-badge-text">Years of<br>Experience</span>
+        </div>
+      </div>
+      <div class="about-content fade-in">
+        <div class="section-label">
+          <span data-lang="en">About Joao</span>
+          <span data-lang="pt">Sobre o Joao</span>
+        </div>
+        <h2 data-lang="en">Music teacher,<br><em>performer</em> & architect.</h2>
+        <h2 data-lang="pt">Professor,<br><em>músico</em> e arquiteto.</h2>
+        <div class="gold-line"></div>
+        <p class="about-text" data-lang="en">My name is Joao and I have over a decade of experience performing and giving music lessons. Alongside my master's degrees in Architecture and formal piano training at a conservatory, I also developed my skills as a self-taught bass player — allowing me to approach music from both a structured and deeply creative perspective.</p>
+        <p class="about-text" data-lang="pt">O meu nome é Joao e tenho mais de uma década de experiência em performances e aulas de música. Para além dos meus mestrados em Arquitetura e da formação formal em piano num conservatório, desenvolvi também as minhas capacidades como baixista autodidata — o que me permite abordar a música de uma perspetiva estruturada e criativa.</p>
+        <p class="about-text" data-lang="en">Currently, I play keyboard and bass in a Toronto-based band, bringing real live performance experience directly into my teaching. I welcome students of all ages — from beginners to intermediate — in both English and Portuguese.</p>
+        <p class="about-text" data-lang="pt">Atualmente toco teclado e baixo numa banda em Toronto, trazendo experiência real de palco diretamente para as minhas aulas. Recebo alunos de todas as idades — de iniciantes a intermédios — em português e inglês.</p>
+        <div class="about-tags">
+          <span class="tag"><span data-lang="en">Conservatory trained</span><span data-lang="pt">Formação em conservatório</span></span>
+          <span class="tag">Master's degree</span>
+          <span class="tag"><span data-lang="en">Active performer</span><span data-lang="pt">Músico ativo</span></span>
+          <span class="tag">Toronto</span>
+          <span class="tag">EN / PT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LESSONS ─── -->
+<section id="lessons">
+  <div class="section-inner">
+    <div class="lessons-header fade-in">
+      <div>
+        <div class="section-label">
+          <span data-lang="en">Lessons</span>
+          <span data-lang="pt">Aulas</span>
+        </div>
+        <h2 data-lang="en">Two instruments,<br><em>infinite possibilities.</em></h2>
+        <h2 data-lang="pt">Dois instrumentos,<br><em>possibilidades infinitas.</em></h2>
+      </div>
+      <p data-lang="en">Whether you want to learn classical piano, play your favourite songs, or pick up the bass guitar — lessons are tailored to your goals, pace, and musical taste.</p>
+      <p data-lang="pt">Seja para aprender piano clássico, tocar as tuas músicas favoritas ou começar no baixo — as aulas são adaptadas aos teus objetivos, ritmo e gostos musicais.</p>
+    </div>
+
+    <div class="lessons-grid fade-in">
+      <!-- Piano -->
+      <div class="lesson-card">
+        <span class="lesson-icon">🎹</span>
+        <h3>Piano</h3>
+        <p data-lang="en">From classical technique to contemporary styles. All levels from complete beginner to intermediate, kids and adults.</p>
+        <p data-lang="pt">Da técnica clássica aos estilos contemporâneos. Todos os níveis, desde completo iniciante até intermédio, crianças e adultos.</p>
+        <ul class="lesson-features">
+          <li><span data-lang="en">Piano technique & hand position</span><span data-lang="pt">Técnica e posição das mãos</span></li>
+          <li><span data-lang="en">Sight-reading & music theory</span><span data-lang="pt">Leitura de partituras e teoria musical</span></li>
+          <li><span data-lang="en">Rhythm, timing & expression</span><span data-lang="pt">Ritmo, tempo e expressão</span></li>
+          <li><span data-lang="en">Classical, pop & contemporary</span><span data-lang="pt">Clássico, pop e contemporâneo</span></li>
+          <li><span data-lang="en">Kids from age 5+</span><span data-lang="pt">Crianças a partir dos 5 anos</span></li>
+        </ul>
+      </div>
+
+      <!-- Bass -->
+      <div class="lesson-card">
+        <span class="lesson-icon">🎸</span>
+        <h3><span data-lang="en">Bass Guitar</span><span data-lang="pt">Baixo</span></h3>
+        <p data-lang="en">Learn bass from an active band musician. A practical, creative approach to mastering groove, technique and playing in a group.</p>
+        <p data-lang="pt">Aprende baixo com um músico de banda ativo. Uma abordagem prática e criativa para dominar o groove, a técnica e tocar em grupo.</p>
+        <ul class="lesson-features">
+          <li><span data-lang="en">Technique & finger dexterity</span><span data-lang="pt">Técnica e destreza dos dedos</span></li>
+          <li><span data-lang="en">Groove & rhythm development</span><span data-lang="pt">Groove e desenvolvimento rítmico</span></li>
+          <li><span data-lang="en">Playing in a band context</span><span data-lang="pt">Tocar em contexto de banda</span></li>
+          <li><span data-lang="en">Rock, pop & funk styles</span><span data-lang="pt">Estilos rock, pop e funk</span></li>
+          <li><span data-lang="en">Self-taught methodology</span><span data-lang="pt">Metodologia autodidata</span></li>
+        </ul>
+      </div>
+
+      <!-- Online -->
+      <div class="lesson-card">
+        <span class="lesson-icon">💻</span>
+        <h3><span data-lang="en">Online Lessons</span><span data-lang="pt">Aulas Online</span></h3>
+        <p data-lang="en">Learn from anywhere via Zoom or Google Meet. Fully interactive with digital sheet music and note-taking tools.</p>
+        <p data-lang="pt">Aprende de qualquer lugar via Zoom ou Google Meet. Totalmente interativo com partituras digitais e ferramentas de anotação.</p>
+        <ul class="lesson-features">
+          <li><span data-lang="en">Flexible scheduling</span><span data-lang="pt">Horário flexível</span></li>
+          <li><span data-lang="en">Digital sheet music provided</span><span data-lang="pt">Partituras digitais incluídas</span></li>
+          <li><span data-lang="en">Chat support between lessons</span><span data-lang="pt">Suporte por chat entre aulas</span></li>
+          <li><span data-lang="en">Parent feedback for kids</span><span data-lang="pt">Feedback para pais</span></li>
+        </ul>
+      </div>
+
+      <!-- Portuguese community -->
+      <div class="lesson-card">
+        <span class="lesson-icon">🇵🇹</span>
+        <h3><span data-lang="en">Portuguese Community</span><span data-lang="pt">Comunidade Lusófona</span></h3>
+        <p data-lang="en">Fully fluent in Portuguese. Ideal for Brazilian and Portuguese families in Canada who prefer to learn in their native language.</p>
+        <p data-lang="pt">Totalmente fluente em português. Ideal para famílias brasileiras e portuguesas no Canadá que preferem aprender na sua língua materna.</p>
+        <ul class="lesson-features">
+          <li><span data-lang="en">Native-level Portuguese</span><span data-lang="pt">Português nativo</span></li>
+          <li><span data-lang="en">Cultural understanding</span><span data-lang="pt">Compreensão cultural</span></li>
+          <li><span data-lang="en">Kids & adults welcome</span><span data-lang="pt">Crianças e adultos</span></li>
+          <li><span data-lang="en">Toronto & across Canada</span><span data-lang="pt">Toronto e todo o Canadá</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:3rem;" class="fade-in">
+      <a href="#contact" class="btn-primary">
+        <span data-lang="en">Book Your Free Trial Lesson</span>
+        <span data-lang="pt">Reservar Aula Experimental</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-label fade-in">
+      <span data-lang="en">What students say</span>
+      <span data-lang="pt">O que dizem os alunos</span>
+    </div>
+    <h2 style="font-size: clamp(2rem,3.5vw,3.5rem); margin-bottom: 0.5rem;" class="fade-in" data-lang="en">84 students,<br><em>one shared journey.</em></h2>
+    <h2 style="font-size: clamp(2rem,3.5vw,3.5rem); margin-bottom: 0.5rem;" class="fade-in" data-lang="pt">84 alunos,<br><em>uma jornada partilhada.</em></h2>
+
+    <div class="testimonials-grid fade-in">
+      <div class="testimonial-card">
+        <p class="testimonial-text" data-lang="en">"Joao has a wonderful way of making the piano feel approachable. My daughter went from zero experience to playing full songs in just two months. Highly recommend!"</p>
+        <p class="testimonial-text" data-lang="pt">"O Joao tem uma forma maravilhosa de tornar o piano acessível. A minha filha passou de zero experiência a tocar músicas completas em apenas dois meses."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div class="author-info">
+            <span class="author-name">Sarah M.</span>
+            <span class="author-detail"><span data-lang="en">Parent · Toronto</span><span data-lang="pt">Mãe · Toronto</span></span>
+          </div>
+          <span class="stars" style="margin-left:auto">★★★★★</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text" data-lang="en">"As a complete beginner adult, I was nervous. Joao made every lesson feel fun and achievable. The bilingual approach was a huge plus for me."</p>
+        <p class="testimonial-text" data-lang="pt">"Como adulto completamente iniciante, estava nervoso. O Joao fez cada aula parecer divertida e alcançável. A abordagem bilingue foi uma grande vantagem."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div class="author-info">
+            <span class="author-name">Ricardo F.</span>
+            <span class="author-detail"><span data-lang="en">Adult beginner · Piano</span><span data-lang="pt">Adulto iniciante · Piano</span></span>
+          </div>
+          <span class="stars" style="margin-left:auto">★★★★★</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text" data-lang="en">"Best music teacher I've had. He's patient, creative and genuinely passionate. The bass lessons are structured but never feel rigid."</p>
+        <p class="testimonial-text" data-lang="pt">"O melhor professor de música que tive. É paciente, criativo e genuinamente apaixonado. As aulas de baixo são estruturadas mas nunca rígidas."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">M</div>
+          <div class="author-info">
+            <span class="author-name">Miguel C.</span>
+            <span class="author-detail"><span data-lang="en">Intermediate · Bass</span><span data-lang="pt">Intermédio · Baixo</span></span>
+          </div>
+          <span class="stars" style="margin-left:auto">★★★★★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BLOG ─── -->
+<section id="blog">
+  <div class="section-inner">
+    <div class="blog-header fade-in">
+      <div>
+        <div class="section-label">Blog</div>
+        <h2 data-lang="en">Notes & <em>insights</em></h2>
+        <h2 data-lang="pt">Notas & <em>reflexões</em></h2>
+      </div>
+      <a href="#blog" data-lang="en">View all posts →</a>
+      <a href="#blog" data-lang="pt">Ver todos os artigos →</a>
+    </div>
+
+    <div class="blog-grid fade-in">
+      <div class="blog-card featured">
+        <div class="blog-tag">Piano</div>
+        <h3 data-lang="en">5 exercises every beginner piano student should practice daily</h3>
+        <h3 data-lang="pt">5 exercícios que todos os iniciantes de piano devem praticar diariamente</h3>
+        <p data-lang="en">Building a solid technical foundation is the most important thing you can do as a new pianist. Here are the five exercises I recommend to every student in the first three months.</p>
+        <p data-lang="pt">Construir uma base técnica sólida é a coisa mais importante que podes fazer como novo pianista. Aqui estão os cinco exercícios que recomendo a cada aluno nos primeiros três meses.</p>
+        <span class="blog-date">April 2026</span>
+      </div>
+      <div class="blog-card">
+        <div class="blog-tag"><span data-lang="en">Bass Guitar</span><span data-lang="pt">Baixo</span></div>
+        <h3 data-lang="en">How to choose your first bass guitar</h3>
+        <h3 data-lang="pt">Como escolher o teu primeiro baixo</h3>
+        <p data-lang="en">Everything you need to know before buying.</p>
+        <p data-lang="pt">Tudo o que precisas saber antes de comprar.</p>
+        <span class="blog-date">March 2026</span>
+      </div>
+      <div class="blog-card">
+        <div class="blog-tag"><span data-lang="en">Teaching</span><span data-lang="pt">Ensino</span></div>
+        <h3 data-lang="en">Why adults make great music students</h3>
+        <h3 data-lang="pt">Porque é que adultos são ótimos alunos</h3>
+        <p data-lang="en">You're never too old to start.</p>
+        <p data-lang="pt">Nunca és velho demais para começar.</p>
+        <span class="blog-date">February 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-left fade-in">
+        <div class="section-label">
+          <span data-lang="en">Get in touch</span>
+          <span data-lang="pt">Fala comigo</span>
+        </div>
+        <h2 data-lang="en">Start your<br><em>musical journey</em><br>today.</h2>
+        <h2 data-lang="pt">Começa a tua<br><em>jornada musical</em><br>hoje.</h2>
+        <p data-lang="en">Book a free 30-minute trial lesson with no commitment. We'll talk about your goals and I'll create a personalised plan just for you.</p>
+        <p data-lang="pt">Reserva uma aula experimental gratuita de 30 minutos sem compromisso. Falamos sobre os teus objetivos e crio um plano personalizado só para ti.</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <span>Email</span>
+            <span>joao@joaofelixmusic.com</span>
+          </div>
+          <div class="contact-item">
+            <span>Location</span>
+            <span>Toronto, Canada · Online Worldwide</span>
+          </div>
+          <div class="contact-item">
+            <span data-lang="en">Languages</span>
+            <span data-lang="pt">Idiomas</span>
+            <span>English & Português</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form fade-in">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-lang="en">First name</label>
+            <label class="form-label" data-lang="pt">Primeiro nome</label>
+            <input type="text" class="form-input" placeholder="Joao">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-lang="en">Last name</label>
+            <label class="form-label" data-lang="pt">Apelido</label>
+            <input type="text" class="form-input" placeholder="Silva">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">
+            <span data-lang="en">I'm interested in</span>
+            <span data-lang="pt">Tenho interesse em</span>
+          </label>
+          <select class="form-select">
+            <option value="" disabled selected>
+            </option>
+            <option value="piano-beginner" data-lang="en">Piano — Beginner</option>
+            <option value="piano-beginner" data-lang="pt">Piano — Iniciante</option>
+            <option value="piano-inter">Piano — Intermediate / Intermédio</option>
+            <option value="piano-kids">Piano — Kids / Crianças</option>
+            <option value="bass">Bass Guitar / Baixo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">
+            <span data-lang="en">Tell me about your goals</span>
+            <span data-lang="pt">Conta-me os teus objetivos</span>
+          </label>
+          <textarea class="form-textarea" placeholder="..."></textarea>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%; text-align:center; border:none;">
+          <span data-lang="en">Send Message →</span>
+          <span data-lang="pt">Enviar Mensagem →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">Joao <span>Felix</span> — Music</div>
+  <div class="footer-copy">© 2026 Joao Felix. Toronto, Canada.</div>
+  <div class="footer-links">
+    <a href="#about"><span data-lang="en">About</span><span data-lang="pt">Sobre</span></a>
+    <a href="#lessons"><span data-lang="en">Lessons</span><span data-lang="pt">Aulas</span></a>
+    <a href="#contact"><span data-lang="en">Contact</span><span data-lang="pt">Contacto</span></a>
+  </div>
+</footer>
+
+<script>
+  // ── Language toggle
+  function setLang(lang) {
+    document.body.classList.toggle('pt', lang === 'pt');
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.textContent.trim() === lang.toUpperCase());
+    });
+  }
+
+  // ── Nav scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
